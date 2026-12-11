@@ -1,4 +1,36 @@
-# Proyectos de Deep Learning
+# DL Lab
+
+Deep learning explicado de forma **visual e interactiva**, directamente en el navegador (sin servidor).
+
+| Página | Qué enseña |
+| --- | --- |
+| **Reconocer dígitos** | Dibuja un número y mira cómo lo procesa una red 784→64→32→10 entrenada con MNIST (97,7 % en test): activaciones capa a capa, conexiones más influyentes, probabilidades de salida y lo que «busca» cada neurona de la primera capa. |
+| **Entrenar una red** | Playground: elige datos (círculos, XOR, espiral…), capas, neuronas, activación y tasa de aprendizaje, y mira cómo se mueve la frontera de decisión y baja la pérdida mientras entrena. |
+| **Convoluciones** | Un filtro 3×3 se desliza por un dígito: multiplicar y sumar en cada posición, mapa de activación, ReLU y max-pooling. Filtros predefinidos (bordes, desenfoque…) o propios. |
+| **Autoencoder** | Una red 784→64→2→64→784 comprime cada dígito a 2 números. Mapa del espacio latente en el que arrastras el cursor y el decodificador dibuja dígitos nuevos; codifica y reconstruye tu propio dibujo. |
+
+La red neuronal (propagación, retropropagación, SGD) está escrita desde cero en `frontend/src/lib/nn.js` y la usan tanto el entrenamiento de MNIST (Node) como la web.
+
+## Desarrollo
+
+```bash
+cd frontend
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # genera frontend/dist (base relativa, válido para GitHub Pages)
+```
+
+Para reentrenar: descarga los 4 ficheros idx de MNIST en una carpeta y ejecuta `npm run train:mnist -- <carpeta>`. Escribe `public/models/mnist-mlp.json` (~0,4 MB). El autoencoder se reentrena con `node scripts/train-autoencoder.mjs <carpeta>`.
+
+## Próximamente
+
+RNN, GAN y transformadores, con el mismo enfoque visual.
+
+---
+
+## Notebooks originales
+
+### Proyectos de Deep Learning
 
 Este repositorio reúne proyectos prácticos para explorar técnicas de Deep Learning. Aquí encontrarás implementaciones que abarcan desde redes neuronales básicas hasta arquitecturas avanzadas como GANs y Transformadores.
 
